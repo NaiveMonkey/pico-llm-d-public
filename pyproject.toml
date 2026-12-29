@@ -1,0 +1,29 @@
+[project]
+name = "pico-llm-d"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+# Control plane only; the inference worker uses a separate environment.
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "pydantic",
+    "prometheus-client>=0.26.0",
+    "pyzmq>=27.3.0",
+    "msgspec>=0.23.0",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"

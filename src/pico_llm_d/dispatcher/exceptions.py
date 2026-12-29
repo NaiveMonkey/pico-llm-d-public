@@ -1,0 +1,2 @@
+class KVTransferMetadataError(Exception):
+    pass

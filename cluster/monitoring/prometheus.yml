@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 2s
+  scrape_timeout: 1500ms
+scrape_configs:
+  - job_name: gateway
+    static_configs:
+      - targets: [ 'host.docker.internal:9000' ]
+  - job_name: worker0
+    static_configs:
+      - targets: [ 'host.docker.internal:18000' ]
+  - job_name: worker1
+    static_configs:
+      - targets: [ 'host.docker.internal:18001' ]

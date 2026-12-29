@@ -1,0 +1,61 @@
+{
+  "deployment": {
+    "mode": "colocated"
+  },
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "render_base_url": "http://127.0.0.1:8000"
+  },
+  "engine": {
+    "block_size": 16,
+    "max_model_len": 2048,
+    "max_num_seqs": 4,
+    "max_num_batched_tokens": 1024,
+    "kv_cache_memory_bytes": 536870912
+  },
+  "workers": [
+    {
+      "id": "worker-1",
+      "role": "colocated",
+      "base_url": "http://127.0.0.1:8000",
+      "kv_event_endpoint": "tcp://127.0.0.1:5557"
+    },
+    {
+      "id": "worker-2",
+      "role": "colocated",
+      "base_url": "http://127.0.0.1:8001",
+      "kv_event_endpoint": "tcp://127.0.0.1:5558"
+    }
+  ],
+  "max_output_tokens": 4096,
+  "routing": {
+    "load_weight": 1.0,
+    "kv_cache_weight": 1.0,
+    "prefix_cache_weight": 2.0,
+    "max_inflight_requests": 2,
+    "max_snapshot_age_seconds": 3.0
+  },
+  "admission": {
+    "tenant_rate_limit": {
+      "max_requests": 100,
+      "window_seconds": 10.0
+    },
+    "max_kv_cache_usage": 0.9
+  },
+  "flow_control": {
+    "max_concurrency": 2,
+    "max_queue_size": 10,
+    "queue_timeout_seconds": 10.0,
+    "max_interactive_burst": 2
+  },
+  "overflow": {
+    "enabled": false,
+    "model_mapping": {
+      "test-model": "fake-overflow-model"
+    },
+    "rate_limit": {
+      "max_requests": 2,
+      "window_seconds": 60
+    }
+  }
+}

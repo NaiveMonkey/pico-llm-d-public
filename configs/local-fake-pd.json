@@ -1,0 +1,53 @@
+{
+  "deployment": {
+    "mode": "disaggregated"
+  },
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "render_base_url": "http://127.0.0.1:8000"
+  },
+  "engine": {
+    "block_size": 16
+  },
+  "workers": [
+    {
+      "id": "prefill-1",
+      "role": "prefill",
+      "base_url": "http://127.0.0.1:8000"
+    },
+    {
+      "id": "decode-1",
+      "role": "decode",
+      "base_url": "http://127.0.0.1:8001"
+    }
+  ],
+  "max_output_tokens": 4096,
+  "routing": {
+    "load_weight": 1.0,
+    "kv_cache_weight": 1.0,
+    "prefix_cache_weight": 2.0,
+    "max_inflight_requests": 2,
+    "max_snapshot_age_seconds": 3.0
+  },
+  "admission": {
+    "tenant_rate_limit": {
+      "max_requests": 100,
+      "window_seconds": 10.0
+    },
+    "max_kv_cache_usage": 0.9
+  },
+  "flow_control": {
+    "max_concurrency": 2,
+    "max_queue_size": 10,
+    "queue_timeout_seconds": 10.0,
+    "max_interactive_burst": 2
+  },
+  "overflow": {
+    "enabled": false,
+    "model_mapping": {},
+    "rate_limit": {
+      "max_requests": 2,
+      "window_seconds": 60
+    }
+  }
+}
