@@ -38,7 +38,12 @@ from pico_llm_d.request_handler.lifecycle import RequestLifecycle
 from pico_llm_d.scheduler.filters import EligibilityFilter
 from pico_llm_d.scheduler.picker import MaxScorePicker
 from pico_llm_d.scheduler.scheduler import Scheduler
-from pico_llm_d.scheduler.scorers import KVCacheScorer, LoadScorer, PrefixCacheScorer, WeightedScorer
+from pico_llm_d.scheduler.scorers import (
+    KVCacheScorer,
+    LoadScorer,
+    PrefixCacheScorer,
+    WeightedScorer,
+)
 
 
 @pytest.fixture
@@ -487,3 +492,67 @@ async def test_lifespan_routes_with_prefix_at_release(monkeypatch, tmp_path, blo
         assert {w: (m.matched_blocks, m.total_blocks, m.block_size) for w, m in matches.items()} == {
             "worker-1": (2, 2, block_size), "worker-2": (1, 2, block_size),
         }
+
+
+@pytest.mark.parametrize(
+    "limits",
+    [
+        {"max_tokens": 1},
+        {"max_completion_tokens": 1024},
+        {"max_tokens": 4096, "max_completion_tokens": None},
+        {"max_completion_tokens": 4096, "max_tokens": None},
+    ],
+)
+def test_output_limit_forwarded(gateway_client, limits):
+    client, calls, _ = gateway_client
+    payload = {
+        "model": "test-model",
+        "messages": [{"role": "user", "content": "Hello"}],
+        **limits,
+    }
+    response = client.post("/v1/chat/completions", json=payload)
+    assert response.status_code == 200
+    assert len(calls) == 1
+    assert json.loads(calls[0].content) == payload
+
+
+@pytest.mark.parametrize(
+    ("limits", "reason"),
+    [
+        ({"max_tokens": 4097}, "max_output_tokens_exceeded"),
+        ({"max_completion_tokens": 4097}, "max_output_tokens_exceeded"),
+        ({"max_tokens": 32, "max_completion_tokens": 32}, "conflicting_output_token_limits"),
+    ],
+)
+def test_output_guard_rejects_before_dispatch(gateway_client, limits, reason):
+    client, calls, _ = gateway_client
+    response = client.post(
+        "/v1/chat/completions",
+        json={
+            "model": "test-model",
+            "messages": [{"role": "user", "content": "Hello"}],
+            "stream": True,
+            **limits,
+        },
+    )
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == reason
+    assert not calls
+
+
+@pytest.mark.parametrize("field", ["max_tokens", "max_completion_tokens"])
+@pytest.mark.parametrize("value", [0, -1, True, 1.5, "1024"])
+def test_output_limit_requires_positive_integer(gateway_client, capsys, field, value):
+    client, calls, _ = gateway_client
+    response = client.post(
+        "/v1/chat/completions",
+        json={
+            "model": "test-model",
+            "messages": [{"role": "user", "content": "private-test-marker"}],
+            field: value,
+        },
+    )
+    assert response.status_code == 400
+    assert response.json()["error"]["param"] == field
+    assert not calls
+    assert "private-test-marker" not in capsys.readouterr().out

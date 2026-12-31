@@ -1,13 +1,17 @@
 import math
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from pico_llm_d.dispatcher.exceptions import KVTransferMetadataError
 from pico_llm_d.flow_control.exceptions import QueueFullError, QueueTimeoutError
-from pico_llm_d.gateway.schemas import ErrorResponse, ErrorDetail
-from pico_llm_d.request_handler.exceptions import NoAvailableWorkerError, GuardRejectedError, AdmissionRejectedError
+from pico_llm_d.gateway.schemas import ErrorDetail, ErrorResponse
+from pico_llm_d.request_handler.exceptions import (
+    AdmissionRejectedError,
+    GuardRejectedError,
+    NoAvailableWorkerError,
+)
 
 
 def register_exception_handlers(app: FastAPI):
@@ -54,9 +58,6 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     message = error["msg"]
     location = error["loc"]
     param = ".".join(str(part) for part in location[1:])
-
-    print("Validation errors:", exc.errors())
-    print("Request body:", exc.body)
 
     response = ErrorResponse(
         error=ErrorDetail(

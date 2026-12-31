@@ -10,7 +10,8 @@ from pico_llm_d.observability.metrics import GatewayMetrics
 
 
 @pytest.mark.asyncio
-async def test_dispatch_disaggregated(caplog):
+@pytest.mark.parametrize("limit_field", ["max_tokens", "max_completion_tokens"])
+async def test_dispatch_disaggregated(caplog, limit_field):
     caplog.set_level("INFO")
     prefill_worker = Worker(
         id="p1",
@@ -29,7 +30,7 @@ async def test_dispatch_disaggregated(caplog):
         "messages": [
             {"role": "user", "content": "Hello"}
         ],
-        "max_tokens": 128,
+        limit_field: 128,
         "stream": False,
     }
 
@@ -58,6 +59,7 @@ async def test_dispatch_disaggregated(caplog):
             events.append("prefill")
 
             assert body["max_tokens"] == 1
+            assert "max_completion_tokens" not in body
             assert body["stream"] is False
             assert body["kv_transfer_params"]["do_remote_decode"] is True
 
@@ -71,7 +73,7 @@ async def test_dispatch_disaggregated(caplog):
         if request.url.host == "decode":
             events.append("decode")
 
-            assert body["max_tokens"] == 128
+            assert body[limit_field] == 128
             assert body["kv_transfer_params"] == kv_transfer_params
 
             return httpx.Response(
@@ -132,7 +134,7 @@ async def test_dispatch_disaggregated(caplog):
         "decode",
     ]
 
-    assert payload["max_tokens"] == 128
+    assert payload[limit_field] == 128
     assert "kv_transfer_params" not in payload
 
 

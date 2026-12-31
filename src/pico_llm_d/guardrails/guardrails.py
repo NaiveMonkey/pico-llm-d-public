@@ -19,7 +19,12 @@ class Guardrails:
             return GuardDecision(allowed=False, status_code=404, reason="model_not_allowed")
 
         max_tokens = payload.get("max_tokens")
-        if isinstance(max_tokens, int) and max_tokens > self.max_output_tokens:
+        max_completion_tokens = payload.get("max_completion_tokens")
+        if max_tokens is not None and max_completion_tokens is not None:
+            return GuardDecision(allowed=False, status_code=400, reason="conflicting_output_token_limits")
+
+        limit = max_completion_tokens if max_completion_tokens is not None else max_tokens
+        if limit is not None and limit > self.max_output_tokens:
             return GuardDecision(allowed=False, status_code=400, reason="max_output_tokens_exceeded")
 
         return GuardDecision(allowed=True)

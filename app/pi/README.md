@@ -21,6 +21,11 @@ Choose one topic (lifecycle, admission, routing, queue, cache, split) and one mo
 - study: read one original study note.
 - investigate: inspect two fixed source files in either order.
 
+Pi uses a 1,024-token output budget per call. Keep it at or below the
+gateway's configured maximum (4,096 in the experiment) and leave room for
+input within the 16,384-token context. See [output limits and the measured builds](../../DESIGN.md#output-limits-and-the-measured-builds)
+for the post-experiment guard correction.
+
 The guard allows only the listed temporary copies via read. It blocks additional
 reads but does not sandbox the operating system or guarantee that the model will
 follow the protocol. Use only these trusted inputs. A 180-second timeout limits
