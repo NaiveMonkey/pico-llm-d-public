@@ -20,7 +20,11 @@ config['model'] = {'id': model, 'render_base_url': f'http://127.0.0.1:{render}'}
 config['engine'] = {'block_size': int(block), 'max_model_len': int(length), 'tensor_parallel_size': 1, 'dtype': dtype}
 if quant: config['engine']['quantization'] = quant
 roles = ['colocated', 'colocated'] if mode == 'colocated' else ['prefill', 'decode']
-config['workers'] = [{'id': f'worker-{i}', 'role': role, 'base_url': f'http://127.0.0.1:{p}', 'kv_event_endpoint': f'tcp://127.0.0.1:{e}'} for i,(role,p,e) in enumerate(zip(roles,[p0,p1],[e0,e1]))]
+config['workers'] = [
+    {'id': f'worker-{i}', 'role': role, 'base_url': f'http://127.0.0.1:{p}',
+     'kv_event_endpoint': f'tcp://127.0.0.1:{e}', 'kv_event_bind': True}
+    for i,(role,p,e) in enumerate(zip(roles,[p0,p1],[e0,e1]))
+]
 with tempfile.NamedTemporaryFile(mode='w', dir=out.parent, delete=False) as f:
     json.dump(config, f, indent=2); f.write('\n'); tmp=f.name
 os.replace(tmp,out)

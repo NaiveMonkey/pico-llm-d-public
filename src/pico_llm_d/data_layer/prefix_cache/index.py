@@ -42,14 +42,15 @@ class KVBlockIndex:
             self,
             worker_id: str,
             engine_keys: tuple[int, ...],
-
-    ):
+    ) -> int:
+        removed = 0
         for engine_key in engine_keys:
             request_key = self._engine_to_request.pop((worker_id, engine_key), None)
 
             if request_key is None:
                 continue
 
+            removed += 1
             workers = self._request_to_workers[request_key]
             workers[worker_id] -= 1
 
@@ -58,6 +59,8 @@ class KVBlockIndex:
 
             if not workers:
                 del self._request_to_workers[request_key]
+
+        return removed
 
     def clear(self, worker_id: str):
         engine_keys = tuple(

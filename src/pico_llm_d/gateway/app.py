@@ -77,6 +77,7 @@ async def lifespan(application: FastAPI):
                 role=worker.role,
                 base_url=str(worker.base_url).rstrip("/"),
                 kv_event_endpoint=worker.kv_event_endpoint,
+                kv_event_bind=worker.kv_event_bind,
             ))
 
         token_producer = TokenProducer(

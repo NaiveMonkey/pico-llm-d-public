@@ -60,7 +60,10 @@ class KVEventSubscriber:
 
         try:
             socket.setsockopt_string(zmq.SUBSCRIBE, self._topic, )
-            socket.connect(endpoint)
+            if self._worker.kv_event_bind:
+                socket.bind(endpoint)
+            else:
+                socket.connect(endpoint)
 
             while True:
                 frames = await socket.recv_multipart()

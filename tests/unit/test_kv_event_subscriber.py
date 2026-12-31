@@ -1,4 +1,5 @@
 import asyncio
+from dataclasses import replace
 from unittest.mock import AsyncMock, Mock, call, patch
 
 import msgspec
@@ -86,6 +87,23 @@ async def test_first_event_is_processed(subscriber_setup):
         sequences=[0],
     )
 
+    on_event.assert_called_once_with(messages[0])
+    on_reset.assert_not_called()
+    socket.connect.assert_called_once_with("tcp://localhost:5557")
+    socket.bind.assert_not_called()
+    socket.close.assert_called_once_with(linger=0)
+
+
+@pytest.mark.asyncio
+async def test_loopback_publisher_connects_to_bound_subscriber(subscriber_setup):
+    subscriber, decoder, on_event, on_reset, socket, context = subscriber_setup
+    endpoint = "tcp://127.0.0.1:5557"
+    subscriber._worker = replace(subscriber._worker, kv_event_endpoint=endpoint, kv_event_bind=True)
+
+    messages = await run_subscriber(subscriber, decoder, socket, context, sequences=[0])
+
+    socket.bind.assert_called_once_with(endpoint)
+    socket.connect.assert_not_called()
     on_event.assert_called_once_with(messages[0])
     on_reset.assert_not_called()
     socket.close.assert_called_once_with(linger=0)

@@ -1,4 +1,5 @@
 import os
+import re
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, Self
@@ -70,6 +71,15 @@ class WorkerConfig(_Config):
     role: WorkerRole
     base_url: BaseUrl
     kv_event_endpoint: Name | None = None
+    kv_event_bind: bool = False
+
+    @model_validator(mode="after")
+    def validate_kv_event_bind(self) -> Self:
+        if self.kv_event_bind:
+            port = re.fullmatch(r"tcp://127\.0\.0\.1:([1-9][0-9]{0,4})", self.kv_event_endpoint or "")
+            if not port or int(port[1]) > 65535:
+                raise ValueError("kv_event_bind requires tcp://127.0.0.1:<port> with port 1–65535")
+        return self
 
 
 class RoutingConfig(_Config):

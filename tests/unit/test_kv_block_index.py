@@ -146,3 +146,13 @@ def test_clear_unknown_worker(index):
     index.clear("unknown-worker")
 
     assert index.lookup("key-a") == {"worker-1"}
+
+
+def test_evict_counts_only_mappings_actually_removed():
+    index = KVBlockIndex()
+    index.add("worker-1", (10, 20), ("a", "b"))
+    index.add("worker-2", (10,), ("a",))
+    assert index.evict("worker-1", (10, 10, 99)) == 1
+    assert index.evict("worker-1", (10,)) == 0
+    assert index.lookup("a") == {"worker-2"}
+    assert index.lookup("b") == {"worker-1"}

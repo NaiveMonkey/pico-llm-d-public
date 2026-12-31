@@ -10,6 +10,14 @@ including KV event and transfer ports. Review `cluster/nvidia/env.example` befor
 launch. Use an ignored `cluster/nvidia/.env` for trusted Bash overrides; keep the
 same settings in every terminal. Record the actual hardware, image and revisions.
 
+The NVIDIA profiles set `kv_event_bind: true` on each worker. vLLM's ZMQ
+publisher connects to each explicit loopback TCP endpoint, so the gateway
+subscriber binds it. Run one gateway per host on these ports. Stop it before
+using the manual subscriber. Regenerate older profiles via the gateway launch
+script. A healthy HTTP worker does not establish event delivery. Check the
+gateway log for `kv_all_blocks_cleared` after a reset and subsequent traffic.
+Profiles that omit the flag use subscriber connect mode.
+
 ## Transfer from the Mac
 
 Use an SSH alias with the correct user and key. Record the actual start

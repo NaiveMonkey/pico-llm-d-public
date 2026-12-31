@@ -18,6 +18,7 @@ def test_default_loads_local_metal_config_from_another_directory(monkeypatch, tm
     assert config == load_config(CONFIGS_DIR / "local-metal.json")
     assert config.deployment.mode is DeploymentMode.COLOCATED
     assert config.model.id == "Qwen/Qwen3-0.6B"
+    assert all(not worker.kv_event_bind for worker in config.workers)
     assert str(config.model.render_base_url).rstrip("/") == "http://127.0.0.1:8000"
     assert [
                (
@@ -54,10 +55,24 @@ def test_pico_config_loads_disaggregated_config(monkeypatch):
 
     assert config.engine.block_size == 16
     assert config.deployment.mode is DeploymentMode.DISAGGREGATED
+    assert all(not worker.kv_event_bind for worker in config.workers)
     assert [worker.role for worker in config.workers] == [
         WorkerRole.PREFILL,
         WorkerRole.DECODE,
     ]
+
+
+@pytest.mark.parametrize("endpoint", [
+    None, "tcp://*:5557", "tcp://0.0.0.0:5557", "tcp://127.0.0.1:0",
+    "tcp://127.0.0.1:65536", "tcp://127.0.0.1:5557;tcp://*:5558",
+])
+def test_kv_event_bind_requires_loopback(tmp_path, endpoint):
+    data = json.loads((CONFIGS_DIR / "local-metal.json").read_text())
+    data["workers"][0].update(kv_event_bind=True, kv_event_endpoint=endpoint)
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="kv_event_bind"):
+        load_config(path)
 
 
 @pytest.mark.parametrize(

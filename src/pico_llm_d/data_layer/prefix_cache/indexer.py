@@ -56,13 +56,13 @@ class Indexer:
                     )
 
                 case BlockRemovedEvent():
-                    self._index.evict(
+                    removed = self._index.evict(
                         worker_id=message.worker_id,
                         engine_keys=event.block_hashes,
                     )
                     logger.info(
-                        "kv_blocks_removed worker=%s observed_blocks=%d sequence=%s",
-                        message.worker_id, len(event.block_hashes), message.sequence,
+                        "kv_blocks_removed worker=%s observed_blocks=%d sequence=%s indexed_blocks_removed=%d",
+                        message.worker_id, len(event.block_hashes), message.sequence, removed,
                     )
                 case AllBlocksClearedEvent():
                     logger.info(

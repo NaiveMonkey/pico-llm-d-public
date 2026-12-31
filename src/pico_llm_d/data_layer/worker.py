@@ -14,3 +14,4 @@ class Worker:
     base_url: str
     role: WorkerRole = WorkerRole.COLOCATED
     kv_event_endpoint: str | None = None
+    kv_event_bind: bool = False

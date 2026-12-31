@@ -37,6 +37,7 @@ def test_gpu_dispatch_limits(tmp_path, mode, slots):
         return
     assert result.returncode == 0, result.stderr
     config = load_config(output)
+    assert all(worker.kv_event_bind for worker in config.workers)
     assert (
         config.routing.max_inflight_requests
         == config.flow_control.max_concurrency

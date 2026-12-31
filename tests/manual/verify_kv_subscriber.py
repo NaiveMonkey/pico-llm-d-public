@@ -56,6 +56,7 @@ async def main():
                 base_url=str(worker.base_url),
                 role=worker.role,
                 kv_event_endpoint=worker.kv_event_endpoint,
+                kv_event_bind=worker.kv_event_bind,
             ),
             decoder=decoder,
             on_event=on_event,
