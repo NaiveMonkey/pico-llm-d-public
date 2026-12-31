@@ -1,0 +1,47 @@
+{
+  "colocated-steady-revised": {
+    "missing_usage_indices": [
+      65
+    ],
+    "unattributed_engine_usage": {
+      "input": 797850.0,
+      "output": 6117.0
+    },
+    "timeout_http": [
+      173
+    ],
+    "successful": 79,
+    "http": 347,
+    "attempts": 0,
+    "deadlines": [
+      0,
+      17,
+      24,
+      17
+    ],
+    "input": 913494.0,
+    "output": 57038.0,
+    "hits": 859184.0,
+    "nixl": null,
+    "nixl_bytes": null
+  },
+  "pd-steady-revised": {
+    "missing_usage_indices": [],
+    "unattributed_engine_usage": {},
+    "timeout_http": [],
+    "successful": 77,
+    "http": 179,
+    "attempts": 179,
+    "deadlines": [
+      0,
+      13,
+      24,
+      20
+    ],
+    "input": 118308.0,
+    "output": 50859.0,
+    "hits": 71776.0,
+    "nixl": 179.0,
+    "nixl_bytes": 2590248960.0
+  }
+}

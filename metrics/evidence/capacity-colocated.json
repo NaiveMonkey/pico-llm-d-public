@@ -1,0 +1,63 @@
+{
+  "block_size": 16,
+  "max_model_len": 16384,
+  "max_kv_cache_usage": 0.9,
+  "usage": {
+    "valid_steps": 29,
+    "excluded_steps": 0,
+    "excluded_turns": 1,
+    "peak_prompt_tokens": 3888,
+    "peak_total_tokens": 4555,
+    "output_budget": 1024,
+    "budget_tokens": 4912
+  },
+  "workers": [
+    {
+      "worker": 0,
+      "role": "colocated",
+      "kv_tokens": 424160,
+      "max_seqs": 256,
+      "fb_total_mib": 49140,
+      "model_load_gib": 16.95,
+      "available_kv_gib": 23.99,
+      "gpu_memory_utilization": 0.9,
+      "chunked_prefill": true,
+      "num_gpu_blocks": 26510,
+      "enable_extensible_kv_cache": true,
+      "device_gib": 47.4,
+      "requested_gib": 42.66,
+      "weights_and_non_torch_gib": 17.53,
+      "peak_activation_gib": 1.14,
+      "cuda_graph_gib": 1.21,
+      "warmup_transient_gib": 2.36,
+      "warmup_kv_gib": 21.39
+    },
+    {
+      "worker": 1,
+      "role": "colocated",
+      "kv_tokens": 424160,
+      "max_seqs": 256,
+      "fb_total_mib": 49140,
+      "model_load_gib": 16.95,
+      "available_kv_gib": 23.99,
+      "gpu_memory_utilization": 0.9,
+      "chunked_prefill": true,
+      "num_gpu_blocks": 26510,
+      "enable_extensible_kv_cache": true,
+      "device_gib": 47.4,
+      "requested_gib": 42.66,
+      "weights_and_non_torch_gib": 17.53,
+      "peak_activation_gib": 1.14,
+      "cuda_graph_gib": 1.21,
+      "warmup_transient_gib": 2.36,
+      "warmup_kv_gib": 21.39
+    }
+  ],
+  "mla": {
+    "revision": "88e3d3d913c0d97c8f505cdc03433c48226bedc3",
+    "num_hidden_layers": 47,
+    "kv_lora_rank": 512,
+    "qk_rope_head_dim": 64,
+    "kv_dtype": "float16"
+  }
+}

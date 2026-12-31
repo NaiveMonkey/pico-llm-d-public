@@ -1,0 +1,1304 @@
+{
+  "colocated-overload-2": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 27,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 27,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 27,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 2.0
+      },
+      {
+        "job": "worker1",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.002489720472292456
+      },
+      {
+        "job": "worker1",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.0029801199592590644
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.8928571428571428
+      },
+      {
+        "job": "gateway",
+        "reason": "queue_full",
+        "status": "failed",
+        "valid": 22,
+        "minimum": 0.0,
+        "maximum": 0.31964302245921977
+      },
+      {
+        "job": "gateway",
+        "reason": "queue_timeout",
+        "status": "timed_out",
+        "valid": 16,
+        "minimum": 0.07142857142857142,
+        "maximum": 0.2500089288903175
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "colocated",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.46428571428571425
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "colocated",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 0.42857142857142855
+      }
+    ],
+    "NIXL bytes / s": [],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 193.72120432872603
+      },
+      {
+        "job": "worker1",
+        "valid": 27,
+        "minimum": 0.0,
+        "maximum": 171.42244919824293
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 23,
+        "minimum": 2.1999999999999997,
+        "maximum": 26.472687287173663
+      }
+    ],
+    "Overflow decisions / s": [
+      {
+        "job": "gateway",
+        "reason": "overflow_disabled",
+        "local_status": "503",
+        "action": "stay",
+        "valid": 22,
+        "minimum": 0.0,
+        "maximum": 0.31964302245921977
+      }
+    ]
+  },
+  "colocated-steady-initial": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 89,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 4.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.012071371986872359
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.01143008035006976
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 1.3928571428571428
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "colocated",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.714617500982599
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "colocated",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.7856862254919468
+      }
+    ],
+    "NIXL bytes / s": [],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 293.73526680477175
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 401.71428571428567
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 86,
+        "minimum": 9.499999999999999e-05,
+        "maximum": 0.0003099999999999998
+      }
+    ],
+    "Overflow decisions / s": []
+  },
+  "colocated-steady-revised": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 149,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 149,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 149,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      {
+        "job": "worker1",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 3.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.013429401335395497
+      },
+      {
+        "job": "worker1",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.019955486815798396
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 2.143392991104919
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "colocated",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 0.6071645415907712
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "colocated",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 1.6075447433286894
+      }
+    ],
+    "NIXL bytes / s": [],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 217.7142857142857
+      },
+      {
+        "job": "worker1",
+        "valid": 149,
+        "minimum": 0.0,
+        "maximum": 7272.51946567612
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 145,
+        "minimum": 9.499999999999999e-05,
+        "maximum": 0.0003399999999999998
+      }
+    ],
+    "Overflow decisions / s": []
+  },
+  "synthetic-pressure16": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 33,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 33,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 33,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 6.0
+      },
+      {
+        "job": "worker1",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 6.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 8.0
+      },
+      {
+        "job": "worker1",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 8.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 0.15466445358180236
+      },
+      {
+        "job": "worker1",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 0.1546267305443434
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 33,
+        "minimum": 0.46428571428571425,
+        "maximum": 1.7142857142857142
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "colocated",
+        "valid": 33,
+        "minimum": 0.39285714285714285,
+        "maximum": 0.8928571428571428
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "colocated",
+        "valid": 33,
+        "minimum": 0.3571428571428571,
+        "maximum": 0.8571428571428571
+      }
+    ],
+    "NIXL bytes / s": [],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 33,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 33,
+        "minimum": 9.499999999999999e-05,
+        "maximum": 0.00037999999999999997
+      }
+    ],
+    "Overflow decisions / s": []
+  },
+  "synthetic-pressure4": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 15,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 15,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 15,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 2.0
+      },
+      {
+        "job": "worker1",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 4.0
+      },
+      {
+        "job": "worker1",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 3.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 0.05798030857444636
+      },
+      {
+        "job": "worker1",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 0.05318948281715641
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 0.5714285714285714
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "colocated",
+        "valid": 15,
+        "minimum": 0.07142857142857142,
+        "maximum": 0.2857244901603629
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "colocated",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 0.2857244901603629
+      }
+    ],
+    "NIXL bytes / s": [],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 143.7651344690882
+      },
+      {
+        "job": "worker1",
+        "valid": 15,
+        "minimum": 0.0,
+        "maximum": 71.67615986285223
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 15,
+        "minimum": 9.5e-05,
+        "maximum": 0.0003199999999999998
+      }
+    ],
+    "Overflow decisions / s": []
+  },
+  "synthetic-pressure8": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 18,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 18,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 18,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 3.0
+      },
+      {
+        "job": "worker1",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 3.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 6.0
+      },
+      {
+        "job": "worker1",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 5.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 0.11603606322381077
+      },
+      {
+        "job": "worker1",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 0.09185559621260708
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 18,
+        "minimum": 0.4285561229956073,
+        "maximum": 1.1428571428571428
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "colocated",
+        "valid": 18,
+        "minimum": 0.28570408199707154,
+        "maximum": 0.6071428571428571
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "colocated",
+        "valid": 18,
+        "minimum": 0.2499910717474376,
+        "maximum": 0.5714081639941431
+      }
+    ],
+    "NIXL bytes / s": [],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 18,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 18,
+        "minimum": 0.00017999999999999947,
+        "maximum": 0.0003919999999999999
+      }
+    ],
+    "Overflow decisions / s": []
+  },
+  "pd-steady-initial": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 90,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 90,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 90,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 8.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 0.008148277670921522
+      },
+      {
+        "job": "worker1",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 0.01996852596607801
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 1.2856683689868218
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "decode",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 1.2142857142857142
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "prefill",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 1.2142857142857142
+      }
+    ],
+    "NIXL bytes / s": [
+      {
+        "job": "worker0",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 20296265.14285714
+      }
+    ],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 430.84175565158387
+      },
+      {
+        "job": "worker1",
+        "valid": 90,
+        "minimum": 0.0,
+        "maximum": 495.41087818292203
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 87,
+        "minimum": 9.499999999999999e-05,
+        "maximum": 0.00037199999999999993
+      }
+    ],
+    "Overflow decisions / s": []
+  },
+  "pd-steady-revised": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 89,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 3.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 8.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.009302325581395321
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.02077286238852949
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 1.2857142857142856
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "decode",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 1.2499553587371879
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "prefill",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 1.2499553587371879
+      }
+    ],
+    "NIXL bytes / s": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 20510643.573902797
+      }
+    ],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 477.6972250991036
+      },
+      {
+        "job": "worker1",
+        "valid": 89,
+        "minimum": 0.0,
+        "maximum": 552.5319620027141
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 87,
+        "minimum": 9.499999999999999e-05,
+        "maximum": 0.00039499999999999995
+      }
+    ],
+    "Overflow decisions / s": []
+  },
+  "recovery": {
+    "Scrape health": [
+      {
+        "job": "worker0",
+        "valid": 164,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "worker1",
+        "valid": 164,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      {
+        "job": "gateway",
+        "valid": 164,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    ],
+    "Gateway queue (unassigned)": [
+      {
+        "job": "gateway",
+        "valid": 164,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Engine waiting": [
+      {
+        "job": "worker0",
+        "valid": 123,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 79,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    ],
+    "Engine running": [
+      {
+        "job": "worker0",
+        "valid": 123,
+        "minimum": 0.0,
+        "maximum": 3.0
+      },
+      {
+        "job": "worker1",
+        "valid": 79,
+        "minimum": 0.0,
+        "maximum": 3.0
+      }
+    ],
+    "KV cache fraction": [
+      {
+        "job": "worker0",
+        "valid": 123,
+        "minimum": 0.0,
+        "maximum": 0.0035082424836847537
+      },
+      {
+        "job": "worker1",
+        "valid": 79,
+        "minimum": 0.0,
+        "maximum": 0.0041872571579463225
+      }
+    ],
+    "Preemptions / s": [
+      {
+        "job": "worker0",
+        "valid": 135,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "worker1",
+        "valid": 103,
+        "minimum": 0.0,
+        "maximum": 0.0
+      }
+    ],
+    "Gateway outcomes / s": [
+      {
+        "job": "gateway",
+        "reason": "no_fresh_snapshot",
+        "status": "failed",
+        "valid": 71,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      {
+        "job": "gateway",
+        "reason": "none",
+        "status": "completed",
+        "valid": 154,
+        "minimum": 0.0,
+        "maximum": 0.9642168416541675
+      }
+    ],
+    "Worker selections / s": [
+      {
+        "job": "gateway",
+        "worker_id": "worker-0",
+        "role": "colocated",
+        "valid": 155,
+        "minimum": 0.0,
+        "maximum": 0.4999642882651239
+      },
+      {
+        "job": "gateway",
+        "worker_id": "worker-1",
+        "role": "colocated",
+        "valid": 154,
+        "minimum": 0.0,
+        "maximum": 0.46425255338904364
+      }
+    ],
+    "NIXL bytes / s": [],
+    "Prefix hits / s": [
+      {
+        "job": "worker0",
+        "valid": 135,
+        "minimum": 0.0,
+        "maximum": 214.27806149780366
+      },
+      {
+        "job": "worker1",
+        "valid": 103,
+        "minimum": 0.0,
+        "maximum": 179.28680620044287
+      }
+    ],
+    "Queue wait p95 (s)": [
+      {
+        "job": null,
+        "valid": 72,
+        "minimum": 9.499999999999999e-05,
+        "maximum": 0.00025999999999999965
+      }
+    ],
+    "Overflow decisions / s": []
+  }
+}

@@ -1,0 +1,778 @@
+{
+  "scope": "Each count covers HTTP requests, including follow-up requests and retries. Client statuses and gateway terminal events were reconciled per capture window. A completed stream can belong to a failed agent turn.",
+  "queue": "Released requests only for priority statistics. The p99 uses the nearest rank. Times are in milliseconds. Timed-out requests are reported separately. Sample sizes and service times vary.",
+  "probes": "Guard and admission failures had no worker assignment. The quota probe used a temporary one-request-per-minute limit. Idle samples cover gateway slots and both engines running and waiting. Immediate physical KV reclamation is unobserved.",
+  "overflow": "Counts cover explicit decision records. Queue timeout and stale snapshot rejections had no recorded decision. The quota reason is abbreviated to quota_exceeded.",
+  "runs": {
+    "colocated-cancel": {
+      "http": {
+        "200": 1
+      },
+      "outcomes": {
+        "client_canceled": 1
+      },
+      "assigned": {
+        "worker0": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 1,
+          "median": 0.067,
+          "p99": 0.067,
+          "maximum": 0.067
+        },
+        "batch": {
+          "count": 0
+        }
+      },
+      "client_closed_after_content": true,
+      "post_cancel_idle_samples_per_metric_min": 2,
+      "subsequent_drain_idle_checks": 3,
+      "follow_up": "colocated-probe-5"
+    },
+    "colocated-guard": {
+      "http": {
+        "400": 1,
+        "404": 1
+      },
+      "outcomes": {
+        "model_not_allowed": 1,
+        "max_output_tokens_exceeded": 1
+      },
+      "assigned": {
+        "unassigned": 2
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 0
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-mixed-16": {
+      "http": {
+        "200": 25
+      },
+      "outcomes": {
+        "completed": 25
+      },
+      "assigned": {
+        "worker0": 13,
+        "worker1": 12
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 12,
+          "median": 0.0475,
+          "p99": 0.124,
+          "maximum": 0.124
+        },
+        "batch": {
+          "count": 13,
+          "median": 0.049,
+          "p99": 0.127,
+          "maximum": 0.127
+        }
+      }
+    },
+    "colocated-mixed-2": {
+      "http": {
+        "200": 28
+      },
+      "outcomes": {
+        "completed": 28
+      },
+      "assigned": {
+        "worker1": 14,
+        "worker0": 14
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 13,
+          "median": 1078.852,
+          "p99": 4160.408,
+          "maximum": 4160.408
+        },
+        "batch": {
+          "count": 15,
+          "median": 4220.711,
+          "p99": 7652.437,
+          "maximum": 7652.437
+        }
+      }
+    },
+    "colocated-mixed-recovered": {
+      "http": {
+        "200": 27
+      },
+      "outcomes": {
+        "completed": 27
+      },
+      "assigned": {
+        "worker1": 13,
+        "worker0": 14
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 15,
+          "median": 0.051,
+          "p99": 0.145,
+          "maximum": 0.145
+        },
+        "batch": {
+          "count": 12,
+          "median": 0.048,
+          "p99": 0.123,
+          "maximum": 0.123
+        }
+      }
+    },
+    "colocated-outage": {
+      "http": {
+        "503": 1
+      },
+      "outcomes": {
+        "no_fresh_snapshot": 1
+      },
+      "assigned": {
+        "unassigned": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 0
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-overload-16": {
+      "http": {
+        "200": 31
+      },
+      "outcomes": {
+        "completed": 31
+      },
+      "assigned": {
+        "worker1": 16,
+        "worker0": 15
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 0
+        },
+        "batch": {
+          "count": 31,
+          "median": 0.041,
+          "p99": 0.251,
+          "maximum": 0.251
+        }
+      }
+    },
+    "colocated-overload-2": {
+      "http": {
+        "200": 35,
+        "503": 20
+      },
+      "outcomes": {
+        "queue_full": 12,
+        "completed": 35,
+        "queue_timeout": 8
+      },
+      "assigned": {
+        "unassigned": 20,
+        "worker0": 17,
+        "worker1": 18
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 0
+        },
+        "batch": {
+          "count": 35,
+          "median": 4798.813,
+          "p99": 9986.419,
+          "maximum": 9986.419
+        }
+      },
+      "expired_wait_ms": {
+        "count": 8,
+        "median": 10000.995,
+        "p99": 10050.784,
+        "maximum": 10050.784
+      },
+      "overflow_decisions": {
+        "stay": 12,
+        "dispatched": 0,
+        "reason": "overflow_disabled"
+      }
+    },
+    "colocated-probe-1": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker1": 1,
+        "worker0": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.0645,
+          "p99": 0.07,
+          "maximum": 0.07
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-2": {
+      "http": {
+        "200": 3
+      },
+      "outcomes": {
+        "completed": 3
+      },
+      "assigned": {
+        "worker1": 2,
+        "worker0": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 3,
+          "median": 0.056,
+          "p99": 0.058,
+          "maximum": 0.058
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-3": {
+      "http": {
+        "200": 1
+      },
+      "outcomes": {
+        "completed": 1
+      },
+      "assigned": {
+        "worker0": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 1,
+          "median": 0.075,
+          "p99": 0.075,
+          "maximum": 0.075
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-4": {
+      "http": {
+        "200": 3
+      },
+      "outcomes": {
+        "completed": 3
+      },
+      "assigned": {
+        "worker1": 2,
+        "worker0": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 3,
+          "median": 0.056,
+          "p99": 0.06,
+          "maximum": 0.06
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-5": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker1": 1,
+        "worker0": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.0645,
+          "p99": 0.071,
+          "maximum": 0.071
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-6": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker0": 1,
+        "worker1": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.075,
+          "p99": 0.089,
+          "maximum": 0.089
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-7": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker0": 2
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.0595,
+          "p99": 0.06,
+          "maximum": 0.06
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-8": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker0": 1,
+        "worker1": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.053,
+          "p99": 0.062,
+          "maximum": 0.062
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-probe-9": {
+      "http": {
+        "200": 3
+      },
+      "outcomes": {
+        "completed": 3
+      },
+      "assigned": {
+        "worker0": 2,
+        "worker1": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 3,
+          "median": 0.057,
+          "p99": 0.06,
+          "maximum": 0.06
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "colocated-quota": {
+      "http": {
+        "200": 1,
+        "429": 1
+      },
+      "outcomes": {
+        "completed": 1,
+        "quota_exceeded": 1
+      },
+      "assigned": {
+        "worker0": 1,
+        "unassigned": 1
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 1,
+          "median": 0.073,
+          "p99": 0.073,
+          "maximum": 0.073
+        },
+        "batch": {
+          "count": 0
+        }
+      },
+      "overflow_decisions": {
+        "stay": 1,
+        "dispatched": 0,
+        "reason": "status_not_eligible"
+      }
+    },
+    "colocated-steady-initial": {
+      "http": {
+        "200": 179
+      },
+      "outcomes": {
+        "completed": 179
+      },
+      "assigned": {
+        "worker1": 92,
+        "worker0": 87
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 130,
+          "median": 0.05,
+          "p99": 0.142,
+          "maximum": 0.143
+        },
+        "batch": {
+          "count": 49,
+          "median": 0.049,
+          "p99": 0.153,
+          "maximum": 0.153
+        }
+      }
+    },
+    "colocated-steady-revised": {
+      "http": {
+        "200": 347
+      },
+      "outcomes": {
+        "completed": 347
+      },
+      "assigned": {
+        "worker1": 269,
+        "worker0": 78
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 296,
+          "median": 0.051,
+          "p99": 0.134,
+          "maximum": 0.147
+        },
+        "batch": {
+          "count": 51,
+          "median": 0.045,
+          "p99": 0.136,
+          "maximum": 0.136
+        }
+      }
+    },
+    "pd-mixed-16": {
+      "http": {
+        "200": 26
+      },
+      "outcomes": {
+        "completed": 26
+      },
+      "assigned": {
+        "worker1": 26
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 11,
+          "median": 0.046,
+          "p99": 0.136,
+          "maximum": 0.136
+        },
+        "batch": {
+          "count": 15,
+          "median": 0.05,
+          "p99": 0.066,
+          "maximum": 0.066
+        }
+      }
+    },
+    "pd-mixed-2": {
+      "http": {
+        "200": 26
+      },
+      "outcomes": {
+        "completed": 26
+      },
+      "assigned": {
+        "worker1": 26
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 13,
+          "median": 1076.01,
+          "p99": 4362.198,
+          "maximum": 4362.198
+        },
+        "batch": {
+          "count": 13,
+          "median": 5217.589,
+          "p99": 7741.577,
+          "maximum": 7741.577
+        }
+      }
+    },
+    "pd-overload-16": {
+      "http": {
+        "200": 37
+      },
+      "outcomes": {
+        "completed": 37
+      },
+      "assigned": {
+        "worker1": 37
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 0
+        },
+        "batch": {
+          "count": 37,
+          "median": 0.037,
+          "p99": 0.333,
+          "maximum": 0.333
+        }
+      }
+    },
+    "pd-overload-2": {
+      "http": {
+        "200": 36,
+        "503": 16
+      },
+      "outcomes": {
+        "queue_full": 11,
+        "completed": 36,
+        "queue_timeout": 5
+      },
+      "assigned": {
+        "unassigned": 16,
+        "worker1": 36
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 0
+        },
+        "batch": {
+          "count": 36,
+          "median": 6591.968,
+          "p99": 9653.124,
+          "maximum": 9653.124
+        }
+      },
+      "expired_wait_ms": {
+        "count": 5,
+        "median": 10000.791,
+        "p99": 10029.428,
+        "maximum": 10029.428
+      },
+      "overflow_decisions": {
+        "stay": 11,
+        "dispatched": 0,
+        "reason": "overflow_disabled"
+      }
+    },
+    "pd-probe-1": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker1": 2
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.048,
+          "p99": 0.051,
+          "maximum": 0.051
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "pd-probe-2": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker1": 2
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.0515,
+          "p99": 0.052,
+          "maximum": 0.052
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "pd-probe-3": {
+      "http": {
+        "200": 2
+      },
+      "outcomes": {
+        "completed": 2
+      },
+      "assigned": {
+        "worker1": 2
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 2,
+          "median": 0.0515,
+          "p99": 0.053,
+          "maximum": 0.053
+        },
+        "batch": {
+          "count": 0
+        }
+      }
+    },
+    "pd-steady-initial": {
+      "http": {
+        "200": 175
+      },
+      "outcomes": {
+        "completed": 175
+      },
+      "assigned": {
+        "worker1": 175
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 123,
+          "median": 0.046,
+          "p99": 0.152,
+          "maximum": 0.167
+        },
+        "batch": {
+          "count": 52,
+          "median": 0.046,
+          "p99": 0.142,
+          "maximum": 0.142
+        }
+      }
+    },
+    "pd-steady-revised": {
+      "http": {
+        "200": 179
+      },
+      "outcomes": {
+        "completed": 179
+      },
+      "assigned": {
+        "worker1": 179
+      },
+      "released_wait_ms": {
+        "interactive": {
+          "count": 125,
+          "median": 0.046,
+          "p99": 0.156,
+          "maximum": 0.16
+        },
+        "batch": {
+          "count": 54,
+          "median": 0.0415,
+          "p99": 0.148,
+          "maximum": 0.148
+        }
+      }
+    }
+  },
+  "recovery": {
+    "time_basis": "Seconds from the start of the continuous recovery capture. Each transition records elapsed seconds and the sampled up value. Recovery requires three healthy scrapes and refreshed gateway observations.",
+    "commands_and_checks": {
+      "single_worker": {
+        "stop_command_s": 39,
+        "start_command_s": 60,
+        "recovered_s": 134
+      },
+      "both_workers": {
+        "stop_command_s": 173,
+        "start_command_s": 188,
+        "recovered_s": 262
+      }
+    },
+    "up_transitions": {
+      "worker0": [
+        [
+          175.033,
+          0
+        ],
+        [
+          257.033,
+          1
+        ]
+      ],
+      "worker1": [
+        [
+          41.118,
+          0
+        ],
+        [
+          129.119,
+          1
+        ],
+        [
+          175.119,
+          0
+        ],
+        [
+          257.121,
+          1
+        ]
+      ]
+    },
+    "sequence": [
+      "colocated-probe-6",
+      "colocated-probe-7",
+      "colocated-probe-8",
+      "colocated-outage",
+      "colocated-probe-9",
+      "colocated-mixed-recovered"
+    ]
+  }
+}

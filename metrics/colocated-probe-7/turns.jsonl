@@ -1,0 +1,1 @@
+{"index":0,"priority":0,"started_at":1798549328.170649,"elapsed_s":6.645624876022339,"ok":true,"tool_errors":0,"http_statuses":[200,200],"first_text_s":2.6803510189056396,"task":"queue/study","read_count":1,"steps":["toolUse","stop"],"tokens":[{"input":413,"output":196,"cacheRead":0,"cacheWrite":0},{"input":628,"output":302,"cacheRead":0,"cacheWrite":0}]}

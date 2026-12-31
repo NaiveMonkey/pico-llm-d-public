@@ -1,0 +1,481 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_count": 2,
+    "nominal_gib_per_gpu": 48,
+    "model": "QuantTrio/GLM-4.7-Flash-AWQ",
+    "vllm": "0.35.0",
+    "kv_dtype": "FP16",
+    "tensor_parallel_size": 1
+  },
+  "runs": {
+    "colocated-cancel": {
+      "kind": "diagnostic",
+      "version": "initial",
+      "topology": "colocated"
+    },
+    "colocated-guard": {
+      "kind": "diagnostic",
+      "version": "initial",
+      "topology": "colocated"
+    },
+    "colocated-matrix": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 18,
+      "successes": 17,
+      "slots": 4
+    },
+    "colocated-mixed-16": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 12,
+      "successes": 9,
+      "slots": 16
+    },
+    "colocated-mixed-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 12,
+      "successes": 8,
+      "slots": 2
+    },
+    "colocated-mixed-recovered": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 12,
+      "successes": 8,
+      "slots": 16
+    },
+    "colocated-outage": {
+      "kind": "diagnostic",
+      "version": "initial",
+      "topology": "colocated"
+    },
+    "colocated-overload-16": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 16,
+      "successes": 15,
+      "slots": 16
+    },
+    "colocated-overload-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 16,
+      "successes": 5,
+      "slots": 2
+    },
+    "colocated-probe-1": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "colocated-probe-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 0,
+      "slots": 16
+    },
+    "colocated-probe-3": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 0,
+      "slots": 16
+    },
+    "colocated-probe-4": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 0,
+      "slots": 2
+    },
+    "colocated-probe-5": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 16
+    },
+    "colocated-probe-6": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 16
+    },
+    "colocated-probe-7": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 16
+    },
+    "colocated-probe-8": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 16
+    },
+    "colocated-probe-9": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 0,
+      "slots": 16
+    },
+    "colocated-quota": {
+      "kind": "diagnostic",
+      "version": "initial",
+      "topology": "colocated"
+    },
+    "colocated-shared": {
+      "kind": "synthetic",
+      "version": "initial",
+      "topology": "colocated"
+    },
+    "colocated-single-1": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "colocated-single-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "colocated-single-3": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "colocated-steady-1": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 24,
+      "successes": 20,
+      "slots": 16
+    },
+    "colocated-steady-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 24,
+      "successes": 20,
+      "slots": 16
+    },
+    "colocated-steady-initial": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 96,
+      "successes": 82,
+      "slots": 16,
+      "on_time": {
+        "explain": 1,
+        "study": 19,
+        "investigate": 24,
+        "batch": 20
+      }
+    },
+    "colocated-steady-revised": {
+      "kind": "pi",
+      "version": "revised",
+      "topology": "colocated",
+      "turns": 96,
+      "successes": 79,
+      "slots": 16,
+      "on_time": {
+        "explain": 0,
+        "study": 17,
+        "investigate": 24,
+        "batch": 17
+      }
+    },
+    "colocated-sweep-16": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 20,
+      "successes": 16,
+      "slots": 16
+    },
+    "colocated-sweep-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 20,
+      "successes": 2,
+      "slots": 2
+    },
+    "colocated-sweep-4": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 20,
+      "successes": 8,
+      "slots": 4
+    },
+    "colocated-sweep-8": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "colocated",
+      "turns": 20,
+      "successes": 13,
+      "slots": 8
+    },
+    "colocated-unique": {
+      "kind": "synthetic",
+      "version": "initial",
+      "topology": "colocated"
+    },
+    "pd-matrix": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 18,
+      "successes": 16,
+      "slots": 4
+    },
+    "pd-mixed-16": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 12,
+      "successes": 8,
+      "slots": 16
+    },
+    "pd-mixed-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 12,
+      "successes": 9,
+      "slots": 2
+    },
+    "pd-overload-16": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 16,
+      "successes": 13,
+      "slots": 16
+    },
+    "pd-overload-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 16,
+      "successes": 4,
+      "slots": 2
+    },
+    "pd-probe-1": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "pd-probe-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 1,
+      "successes": 1,
+      "slots": 16
+    },
+    "pd-probe-3": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 1,
+      "successes": 1,
+      "slots": 2
+    },
+    "pd-shared": {
+      "kind": "synthetic",
+      "version": "initial",
+      "topology": "pd"
+    },
+    "pd-single-1": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "pd-single-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "pd-single-3": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "pd-single-4": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 1,
+      "successes": 1,
+      "slots": 4
+    },
+    "pd-steady-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 24,
+      "successes": 21,
+      "slots": 16
+    },
+    "pd-steady-3": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 24,
+      "successes": 18,
+      "slots": 16
+    },
+    "pd-steady-4": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 24,
+      "successes": 19,
+      "slots": 16
+    },
+    "pd-steady-5": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 24,
+      "successes": 20,
+      "slots": 16
+    },
+    "pd-steady-initial": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 96,
+      "successes": 80,
+      "slots": 16,
+      "on_time": {
+        "explain": 0,
+        "study": 17,
+        "investigate": 23,
+        "batch": 19
+      }
+    },
+    "pd-steady-revised": {
+      "kind": "pi",
+      "version": "revised",
+      "topology": "pd",
+      "turns": 96,
+      "successes": 77,
+      "slots": 16,
+      "on_time": {
+        "explain": 0,
+        "study": 13,
+        "investigate": 24,
+        "batch": 20
+      }
+    },
+    "pd-sweep-16": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 20,
+      "successes": 15,
+      "slots": 16
+    },
+    "pd-sweep-2": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 20,
+      "successes": 3,
+      "slots": 2
+    },
+    "pd-sweep-4": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 20,
+      "successes": 4,
+      "slots": 4
+    },
+    "pd-sweep-8": {
+      "kind": "pi",
+      "version": "initial",
+      "topology": "pd",
+      "turns": 20,
+      "successes": 12,
+      "slots": 8
+    },
+    "pd-unique": {
+      "kind": "synthetic",
+      "version": "initial",
+      "topology": "pd"
+    },
+    "recovery": {
+      "kind": "diagnostic",
+      "version": "initial",
+      "topology": "colocated"
+    },
+    "synthetic-pressure16": {
+      "kind": "synthetic",
+      "version": "revised",
+      "topology": "colocated"
+    },
+    "synthetic-pressure4": {
+      "kind": "synthetic",
+      "version": "revised",
+      "topology": "colocated"
+    },
+    "synthetic-pressure8": {
+      "kind": "synthetic",
+      "version": "revised",
+      "topology": "colocated"
+    }
+  }
+}

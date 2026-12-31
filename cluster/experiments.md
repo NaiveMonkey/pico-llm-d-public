@@ -1,5 +1,9 @@
 # GPU experiment matrix
 
+> Historical experiment protocol. The timing goals and goodput calculations
+> below guided exploration. The [final analysis](../metrics/LAYERS.md) reports
+> measured indicators and preserves the original assumptions for context.
+
 See [the staged execution checklist](stages.md) for commands. Use one run ID per window. Keep raw inputs, profiles, logs and timestamps in
 private artifacts. Record the deployed mode from the host profile. Send all
 inference through the gateway. Run the colocated baseline before switching

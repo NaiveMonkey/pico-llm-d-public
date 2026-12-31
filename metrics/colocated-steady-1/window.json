@@ -1,0 +1,15 @@
+{
+  "start": 1798547705,
+  "end": 1798547761,
+  "concurrency": 20,
+  "dispatch_slots": 16,
+  "load_start": 1798547709.810261,
+  "load_end": 1798547756.030305,
+  "failed": 4,
+  "rate": 0.600192680226308,
+  "count": 24,
+  "batch_percent": 25,
+  "case": "steady",
+  "topology": "colocated",
+  "phase": "exploration"
+}

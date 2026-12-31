@@ -1,0 +1,1 @@
+{"index":0,"priority":0,"started_at":1798546603.104007,"elapsed_s":8.07922911643982,"ok":true,"tool_errors":0,"http_statuses":[200],"first_text_s":7.4069929122924805,"task":"queue/explain","read_count":0,"steps":["stop"],"tokens":[{"input":117,"output":710,"cacheRead":0,"cacheWrite":0}]}

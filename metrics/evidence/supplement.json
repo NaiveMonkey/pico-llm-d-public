@@ -1,0 +1,344 @@
+{
+  "synthetic-headroom1": {
+    "start": 1798553488,
+    "end": 1798553514,
+    "n": 16,
+    "in_tokens": 32462,
+    "hits": 0.0,
+    "queries": 32462.0,
+    "seconds": 15.217313766479492,
+    "tps": 2133,
+    "util": [
+      51.1,
+      38.7
+    ],
+    "peak_kv": [
+      0.004903994869666861,
+      0.004828548794748921
+    ],
+    "waiting": [
+      0.0,
+      0.0
+    ],
+    "running": [
+      1.0,
+      1.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 279.6,
+    "same": 0,
+    "second_ms": 280.3,
+    "seed": 601,
+    "output_tokens": 768,
+    "concurrency": 1,
+    "weights": [
+      1,
+      1,
+      0
+    ]
+  },
+  "synthetic-headroom2": {
+    "start": 1798553637,
+    "end": 1798553664,
+    "n": 16,
+    "in_tokens": 32434,
+    "hits": 0.0,
+    "queries": 32434.0,
+    "seconds": 15.230912208557129,
+    "tps": 2129,
+    "util": [
+      51.2,
+      40
+    ],
+    "peak_kv": [
+      0.0,
+      0.004903994869666861
+    ],
+    "waiting": [
+      0.0,
+      0.0
+    ],
+    "running": [
+      0.0,
+      1.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 279.1,
+    "same": 0,
+    "second_ms": 278.2,
+    "seed": 602,
+    "output_tokens": 768,
+    "concurrency": 1,
+    "weights": [
+      1,
+      1,
+      0
+    ]
+  },
+  "synthetic-load1": {
+    "start": 1798553438,
+    "end": 1798553464,
+    "n": 16,
+    "in_tokens": 32462,
+    "hits": 0.0,
+    "queries": 32462.0,
+    "seconds": 15.18050503730774,
+    "tps": 2138,
+    "util": [
+      38.6,
+      36.7
+    ],
+    "peak_kv": [
+      0.0,
+      0.004866271832207891
+    ],
+    "waiting": [
+      0.0,
+      0.0
+    ],
+    "running": [
+      0.0,
+      1.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 281.5,
+    "same": 0,
+    "second_ms": 283.4,
+    "seed": 601,
+    "output_tokens": 768,
+    "concurrency": 1,
+    "weights": [
+      1,
+      0,
+      0
+    ]
+  },
+  "synthetic-load2": {
+    "start": 1798553689,
+    "end": 1798553715,
+    "n": 16,
+    "in_tokens": 32434,
+    "hits": 0.0,
+    "queries": 32434.0,
+    "seconds": 15.206527709960938,
+    "tps": 2133,
+    "util": [
+      47.3,
+      45.3
+    ],
+    "peak_kv": [
+      0.004828548794748921,
+      0.0
+    ],
+    "waiting": [
+      0.0,
+      0.0
+    ],
+    "running": [
+      1.0,
+      0.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 278.5,
+    "same": 0,
+    "second_ms": 277.3,
+    "seed": 602,
+    "output_tokens": 768,
+    "concurrency": 1,
+    "weights": [
+      1,
+      0,
+      0
+    ]
+  },
+  "synthetic-prefix1": {
+    "start": 1798553539,
+    "end": 1798553564,
+    "n": 16,
+    "in_tokens": 32462,
+    "hits": 16128.0,
+    "queries": 32462.0,
+    "seconds": 13.842499256134033,
+    "tps": 2345,
+    "util": [
+      48.2,
+      14.3
+    ],
+    "peak_kv": [
+      0.004866271832207891,
+      0.004828548794748921
+    ],
+    "waiting": [
+      0.0,
+      0.0
+    ],
+    "running": [
+      1.0,
+      1.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 204.6,
+    "same": 8,
+    "second_ms": 121.7,
+    "seed": 601,
+    "output_tokens": 768,
+    "concurrency": 1,
+    "weights": [
+      1,
+      1,
+      2
+    ]
+  },
+  "synthetic-prefix2": {
+    "start": 1798553588,
+    "end": 1798553613,
+    "n": 16,
+    "in_tokens": 32434,
+    "hits": 16128.0,
+    "queries": 32434.0,
+    "seconds": 13.797749280929565,
+    "tps": 2351,
+    "util": [
+      42.3,
+      21.8
+    ],
+    "peak_kv": [
+      0.004903994869666861,
+      0.004828548794748921
+    ],
+    "waiting": [
+      0.0,
+      0.0
+    ],
+    "running": [
+      1.0,
+      1.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 205.3,
+    "same": 8,
+    "second_ms": 115.2,
+    "seed": 602,
+    "output_tokens": 768,
+    "concurrency": 1,
+    "weights": [
+      1,
+      1,
+      2
+    ]
+  },
+  "synthetic-pressure16": {
+    "start": 1798553343,
+    "end": 1798553408,
+    "n": 80,
+    "in_tokens": 654243,
+    "hits": 0.0,
+    "queries": 654243.0,
+    "seconds": 54.07469844818115,
+    "tps": 12099,
+    "util": [
+      98.6,
+      96.1
+    ],
+    "peak_kv": [
+      0.15466445358180236,
+      0.1546267305443434
+    ],
+    "waiting": [
+      6.0,
+      6.0
+    ],
+    "running": [
+      8.0,
+      8.0
+    ],
+    "removed": 13005,
+    "invalidated": 13005,
+    "median_ms": 4968.1,
+    "seed": 503,
+    "output_tokens": 2560,
+    "concurrency": 16,
+    "e2e_median_ms": 10379.4143,
+    "engine_count": 80,
+    "engine_queue_sum_ms": 226961.013304,
+    "engine_tpot_sum_ms": 14369.723521
+  },
+  "synthetic-pressure4": {
+    "start": 1798553280,
+    "end": 1798553308,
+    "n": 16,
+    "in_tokens": 130829,
+    "hits": 0.0,
+    "queries": 130829.0,
+    "seconds": 16.03199076652527,
+    "tps": 8160,
+    "util": [
+      70,
+      68.4
+    ],
+    "peak_kv": [
+      0.05798030857444636,
+      0.05318948281715641
+    ],
+    "waiting": [
+      2.0,
+      2.0
+    ],
+    "running": [
+      4.0,
+      3.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 2248.7,
+    "seed": 501,
+    "output_tokens": 512,
+    "concurrency": 4,
+    "e2e_median_ms": 4104.9573,
+    "engine_count": 16,
+    "engine_queue_sum_ms": 8168.740215,
+    "engine_tpot_sum_ms": 721.362184
+  },
+  "synthetic-pressure8": {
+    "start": 1798553308,
+    "end": 1798553342,
+    "n": 32,
+    "in_tokens": 261664,
+    "hits": 0.0,
+    "queries": 261664.0,
+    "seconds": 23.013874292373657,
+    "tps": 11370,
+    "util": [
+      98.6,
+      91.2
+    ],
+    "peak_kv": [
+      0.11603606322381077,
+      0.09185559621260708
+    ],
+    "waiting": [
+      3.0,
+      3.0
+    ],
+    "running": [
+      6.0,
+      5.0
+    ],
+    "removed": 0,
+    "invalidated": 0,
+    "median_ms": 2717.0,
+    "seed": 502,
+    "output_tokens": 1024,
+    "concurrency": 8,
+    "e2e_median_ms": 5397.4953,
+    "engine_count": 32,
+    "engine_queue_sum_ms": 38366.504937,
+    "engine_tpot_sum_ms": 2435.206753
+  }
+}

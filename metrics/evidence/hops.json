@@ -1,0 +1,188 @@
+{
+  "scope": "Seven isolated Pi windows in the initial gateway version. Each contains one HTTP 200 and one gateway completion. Runs are chronological within each topology.",
+  "placement": "Colocated prefill and decode share the selected worker. Split runs join a metadata attempt to its completed decode by private request ID. The gateway passes connection metadata. The decode engine pulls KV through NixlPullConnector.",
+  "counters": "Each decode_nixl field is a worker1 end-minus-start delta over the isolated scrape window. Bytes use nixl_bytes_transferred_sum, transfers use nixl_xfer_time_seconds_count and failures use nixl_num_failed_transfers_total. Null indicates an inapplicable field. The physical link is unknown.",
+  "aliases": "Request aliases are local to these samples. Prefix aliases label the longest complete block prefix from gateway metadata. Distinct labels can share earlier blocks. Colocated dispatch emits no hop metadata.",
+  "latency": "Each active worker has one engine TTFT observation. Gateway first chunk and Pi first visible text use separate clocks and boundaries. The fourth split request followed a local cache reset and gateway restart. Input and output lengths vary. These samples cannot establish a warm-service SLO.",
+  "runs": [
+    {
+      "run": "colocated-single-1",
+      "request_alias": "sample-colocated-single-1",
+      "src": "worker-0",
+      "dst": "worker-0",
+      "prompt_tokens": 116,
+      "output_tokens": 679,
+      "gateway_first_chunk_ms": 91.042,
+      "pi_first_text_s": 6.93887,
+      "pi_elapsed_s": 7.977268,
+      "metadata_attempts": 0,
+      "prefix_alias": null,
+      "backend": null,
+      "decode_nixl": null,
+      "workers": {
+        "worker-0": {
+          "engine_ttft_ms": 82.51071,
+          "prefix_hit_tokens": 0
+        }
+      }
+    },
+    {
+      "run": "colocated-single-2",
+      "request_alias": "sample-colocated-single-2",
+      "src": "worker-1",
+      "dst": "worker-1",
+      "prompt_tokens": 117,
+      "output_tokens": 710,
+      "gateway_first_chunk_ms": 106.047,
+      "pi_first_text_s": 7.406993,
+      "pi_elapsed_s": 8.079229,
+      "metadata_attempts": 0,
+      "prefix_alias": null,
+      "backend": null,
+      "decode_nixl": null,
+      "workers": {
+        "worker-1": {
+          "engine_ttft_ms": 97.276211,
+          "prefix_hit_tokens": 0
+        }
+      }
+    },
+    {
+      "run": "colocated-single-3",
+      "request_alias": "sample-colocated-single-3",
+      "src": "worker-0",
+      "dst": "worker-0",
+      "prompt_tokens": 117,
+      "output_tokens": 818,
+      "gateway_first_chunk_ms": 95.289,
+      "pi_first_text_s": 8.148992,
+      "pi_elapsed_s": 9.184823,
+      "metadata_attempts": 0,
+      "prefix_alias": null,
+      "backend": null,
+      "decode_nixl": null,
+      "workers": {
+        "worker-0": {
+          "engine_ttft_ms": 88.912725,
+          "prefix_hit_tokens": 80
+        }
+      }
+    },
+    {
+      "run": "pd-single-1",
+      "request_alias": "sample-pd-single-1",
+      "src": "worker-0",
+      "dst": "worker-1",
+      "prompt_tokens": 118,
+      "output_tokens": 883,
+      "gateway_first_chunk_ms": 759.768,
+      "pi_first_text_s": 9.339921,
+      "pi_elapsed_s": 10.608005,
+      "metadata_attempts": 1,
+      "prefix_alias": "prefix-1",
+      "backend": "NixlPullConnector",
+      "decode_nixl": {
+        "bytes": 6930432.0,
+        "transfers": 1.0,
+        "failures": 0.0
+      },
+      "workers": {
+        "worker-0": {
+          "engine_ttft_ms": 75.091362,
+          "prefix_hit_tokens": 0
+        },
+        "worker-1": {
+          "engine_ttft_ms": 664.167404,
+          "prefix_hit_tokens": 0
+        }
+      }
+    },
+    {
+      "run": "pd-single-2",
+      "request_alias": "sample-pd-single-2",
+      "src": "worker-0",
+      "dst": "worker-1",
+      "prompt_tokens": 119,
+      "output_tokens": 827,
+      "gateway_first_chunk_ms": 187.336,
+      "pi_first_text_s": 8.133064,
+      "pi_elapsed_s": 9.244898,
+      "metadata_attempts": 1,
+      "prefix_alias": "prefix-2",
+      "backend": "NixlPullConnector",
+      "decode_nixl": {
+        "bytes": 2598912.0,
+        "transfers": 1.0,
+        "failures": 0.0
+      },
+      "workers": {
+        "worker-0": {
+          "engine_ttft_ms": 99.073887,
+          "prefix_hit_tokens": 80
+        },
+        "worker-1": {
+          "engine_ttft_ms": 71.852446,
+          "prefix_hit_tokens": 80
+        }
+      }
+    },
+    {
+      "run": "pd-single-3",
+      "request_alias": "sample-pd-single-3",
+      "src": "worker-0",
+      "dst": "worker-1",
+      "prompt_tokens": 119,
+      "output_tokens": 920,
+      "gateway_first_chunk_ms": 176.225,
+      "pi_first_text_s": 9.106362,
+      "pi_elapsed_s": 10.283875,
+      "metadata_attempts": 1,
+      "prefix_alias": "prefix-3",
+      "backend": "NixlPullConnector",
+      "decode_nixl": {
+        "bytes": 2598912.0,
+        "transfers": 1.0,
+        "failures": 0.0
+      },
+      "workers": {
+        "worker-0": {
+          "engine_ttft_ms": 91.794491,
+          "prefix_hit_tokens": 80
+        },
+        "worker-1": {
+          "engine_ttft_ms": 69.097996,
+          "prefix_hit_tokens": 80
+        }
+      }
+    },
+    {
+      "run": "pd-single-4",
+      "request_alias": "sample-pd-single-4",
+      "src": "worker-0",
+      "dst": "worker-1",
+      "prompt_tokens": 116,
+      "output_tokens": 748,
+      "gateway_first_chunk_ms": 236.149,
+      "pi_first_text_s": 7.586897,
+      "pi_elapsed_s": 8.624702,
+      "metadata_attempts": 1,
+      "prefix_alias": "prefix-4",
+      "backend": "NixlPullConnector",
+      "decode_nixl": {
+        "bytes": 6930432.0,
+        "transfers": 1.0,
+        "failures": 0.0
+      },
+      "workers": {
+        "worker-0": {
+          "engine_ttft_ms": 70.635557,
+          "prefix_hit_tokens": 0
+        },
+        "worker-1": {
+          "engine_ttft_ms": 88.00149,
+          "prefix_hit_tokens": 0
+        }
+      }
+    }
+  ]
+}

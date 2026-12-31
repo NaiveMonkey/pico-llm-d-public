@@ -1,0 +1,11 @@
+{
+  "start": 1798546660,
+  "end": 1798546678,
+  "concurrency": 1,
+  "dispatch_slots": 4,
+  "load_start": 1798546664.293487,
+  "load_end": 1798546673.184458,
+  "failed": 0,
+  "case": "probe",
+  "topology": "colocated"
+}

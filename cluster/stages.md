@@ -1,5 +1,9 @@
 # Rental checklist
 
+> Historical experiment protocol. The timing goals and goodput calculations
+> below guided exploration. The [final analysis](../metrics/LAYERS.md) reports
+> measured indicators and preserves the original assumptions for context.
+
 Work from the Mac repository and the deployed GPU directory. Use the same
 `RENTAL_ID` across Mac terminals. Check [expected evidence](experiments.md)
 after each stage. Reserve minutes 150–180 for verification and backup.

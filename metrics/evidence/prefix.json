@@ -1,0 +1,78 @@
+{
+  "colocated-shared": {
+    "client_ttft_ms": 133.35487333339793,
+    "latency_s": 1.5314660356667293,
+    "workers": [
+      {
+        "prefix_cache_hits_total": 800.0,
+        "prefix_cache_queries_total": 1536.0,
+        "time_to_first_token_seconds_count": 3.0,
+        "time_to_first_token_seconds_sum": 0.33800506591796875
+      },
+      {
+        "prefix_cache_hits_total": 800.0,
+        "prefix_cache_queries_total": 1536.0,
+        "time_to_first_token_seconds_count": 3.0,
+        "time_to_first_token_seconds_sum": 0.25878167152404785
+      }
+    ]
+  },
+  "colocated-unique": {
+    "client_ttft_ms": 168.93398433345888,
+    "latency_s": 1.5726873953334082,
+    "workers": [
+      {
+        "prefix_cache_hits_total": 0.0,
+        "prefix_cache_queries_total": 1536.0,
+        "time_to_first_token_seconds_count": 3.0,
+        "time_to_first_token_seconds_sum": 0.4391636848449707
+      },
+      {
+        "prefix_cache_hits_total": 0.0,
+        "prefix_cache_queries_total": 1536.0,
+        "time_to_first_token_seconds_count": 3.0,
+        "time_to_first_token_seconds_sum": 0.35744190216064453
+      }
+    ]
+  },
+  "pd-shared": {
+    "client_ttft_ms": 364.42603833332515,
+    "latency_s": 1.8372380341667547,
+    "workers": [
+      {
+        "prefix_cache_hits_total": 2000.0,
+        "prefix_cache_queries_total": 3072.0,
+        "time_to_first_token_seconds_count": 6.0,
+        "time_to_first_token_seconds_sum": 0.7383413314819336,
+        "engine_ttft_ms": 123.05688858032227
+      },
+      {
+        "prefix_cache_hits_total": 1600.0,
+        "prefix_cache_queries_total": 3072.0,
+        "time_to_first_token_seconds_count": 6.0,
+        "time_to_first_token_seconds_sum": 1.0479111671447754,
+        "engine_ttft_ms": 174.6518611907959
+      }
+    ]
+  },
+  "pd-unique": {
+    "client_ttft_ms": 478.22788316670994,
+    "latency_s": 1.9591457468333526,
+    "workers": [
+      {
+        "prefix_cache_hits_total": 0.0,
+        "prefix_cache_queries_total": 3072.0,
+        "time_to_first_token_seconds_count": 6.0,
+        "time_to_first_token_seconds_sum": 0.7192389965057373,
+        "engine_ttft_ms": 119.87316608428955
+      },
+      {
+        "prefix_cache_hits_total": 0.0,
+        "prefix_cache_queries_total": 3072.0,
+        "time_to_first_token_seconds_count": 6.0,
+        "time_to_first_token_seconds_sum": 1.890143632888794,
+        "engine_ttft_ms": 315.023938814799
+      }
+    ]
+  }
+}
