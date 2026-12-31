@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="788" viewBox="0 0 1200 788" role="img" aria-labelledby="title desc">
+  <title id="title">From a Pi study turn to two vLLM workers</title>
+  <desc id="desc">Pi sends each model call through an SSH tunnel. The gateway checks admission, obtains routing hints, queues the call, then reserves and dispatches to one replica or a prefill and decode pair. In split mode worker 1 pulls KV from worker 0. Responses return through the gateway to Pi, which may read a file and call again.</desc>
+  <defs>
+    <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#2257b4" d="M0 0L8 4 0 8Z"/></marker>
+    <marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#087464" d="M0 0L8 4 0 8Z"/></marker>
+    <marker id="orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#b9520c" d="M0 0L8 4 0 8Z"/></marker>
+    <style>
+      text {font: 20px Arial, sans-serif; fill:#344862; text-anchor:middle}
+      .head {font-size:26px;font-weight:700;fill:#142844}
+      .bold {font-size:22px;font-weight:700;fill:#142844}
+      .label {font-size:17px;font-weight:700;letter-spacing:1.6px;fill:#49607c}
+      .box {fill:white;stroke:#b2c6df;stroke-width:1.6}
+      .req,.reply,.kv {fill:none;stroke-width:3;stroke:#2257b4;marker-end:url(#blue)}
+      .reply {stroke:#087464;marker-end:url(#green)}
+      .kv {stroke:#b9520c;stroke-dasharray:8 5;marker-end:url(#orange)}
+      .blue {fill:#2257b4;font-weight:700}
+      .green {fill:#087464;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1200" height="788" fill="#fff"/>
+  <rect x="16" y="14" width="1168" height="104" rx="16" fill="#f0f4f9"/>
+  <text x="144" y="52" class="label">LAPTOP</text>
+  <text x="144" y="87" class="head">Pi agent</text>
+  <path d="M270 32V100" stroke="#c3cfdf" stroke-width="2"/>
+  <text x="727" y="57" class="bold">One study turn can take several model calls</text>
+  <text x="727" y="88">After a tool call, Pi reads an allowed file and adds the result to the next prompt.</text>
+  <path class="req" d="M188 118V192"/>
+  <text x="348" y="162" class="blue">Prompt + history</text>
+  <text x="600" y="162" class="label">SSH TUNNEL</text>
+  <path class="reply" d="M1012 194V120"/>
+  <text x="854" y="162" class="green">Text or tool call</text>
+  <rect x="16" y="194" width="1168" height="216" rx="16" fill="#eaf2ff" stroke="#99b8e8" stroke-width="2"/>
+  <text x="201" y="235" class="head">pico-llm-d gateway</text>
+  <text x="1070" y="233" class="label">GPU HOST</text>
+  <rect class="box" x="36" y="256" width="260" height="132" rx="11"/>
+  <text x="166" y="293" class="bold">1  Guard &amp; admit</text>
+  <text x="166" y="329">Model, output limit,</text><text x="166" y="357">KV headroom, quota</text>
+  <path class="req" d="M297 322H323"/>
+  <rect class="box" x="325" y="256" width="246" height="132" rx="11"/>
+  <text x="448" y="293" class="bold">2  Render</text>
+  <text x="448" y="329">Use token IDs for</text><text x="448" y="357">prefix matching</text>
+  <path class="req" d="M572 322H598"/>
+  <rect class="box" x="600" y="256" width="252" height="132" rx="11"/>
+  <text x="726" y="293" class="bold">3  Global queue</text>
+  <text x="726" y="329">Wait for a slot</text><text x="726" y="357">before placement</text>
+  <path class="req" d="M853 322H879"/>
+  <rect class="box" x="881" y="256" width="283" height="132" rx="11"/>
+  <text x="1022" y="293" class="bold">4  Route &amp; dispatch</text>
+  <text x="1022" y="329">Select and reserve</text><text x="1022" y="357">one worker or a pair</text>
+  <path class="req" d="M79 411V484"/><path class="req" d="M679 411V484"/>
+  <path class="reply" d="M521 486V413"/><path class="reply" d="M1121 486V413"/>
+  <text x="173" y="455" class="blue">Request</text><text x="425" y="455" class="green">Stream</text>
+  <text x="806" y="455" class="blue">Prefill then decode</text><text x="1037" y="455" class="green">Stream</text>
+  <rect x="16" y="486" width="562" height="286" rx="16" fill="#f1f5fa" stroke="#c0cede" stroke-width="2"/>
+  <rect x="622" y="486" width="562" height="286" rx="16" fill="#f1f5fa" stroke="#c0cede" stroke-width="2"/>
+  <text x="600" y="535" class="label">OR</text>
+  <text x="297" y="536" class="head">Colocated · one replica per call</text>
+  <text x="903" y="536" class="head">Split · both workers per call</text>
+  <rect class="box" x="36" y="565" width="222" height="112" rx="11"/>
+  <rect class="box" x="336" y="565" width="222" height="112" rx="11"/>
+  <text x="147" y="609" class="bold">vLLM worker 0</text><text x="147" y="646">Prefill + decode</text>
+  <text x="297" y="628" class="label">OR</text>
+  <text x="447" y="609" class="bold">vLLM worker 1</text><text x="447" y="646">Prefill + decode</text>
+  <text x="297" y="717">The selected GPU keeps the KV cache</text><text x="297" y="745">and streams the response.</text>
+  <rect class="box" x="642" y="565" width="194" height="112" rx="11"/>
+  <rect class="box" x="970" y="565" width="194" height="112" rx="11"/>
+  <text x="739" y="609" class="bold">vLLM worker 0</text><text x="739" y="646">Prefill</text>
+  <text x="1067" y="609" class="bold">vLLM worker 1</text><text x="1067" y="646">Decode</text>
+  <text x="903" y="611" style="fill:#b9520c;font-weight:bold">KV</text>
+  <path class="kv" d="M837 632H967"/>
+  <text x="903" y="717">The gateway forwards transfer metadata.</text><text x="903" y="745">Worker 1 pulls KV via NIXL and streams the reply.</text>
+</svg>
